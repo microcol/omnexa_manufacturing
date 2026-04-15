@@ -1,0 +1,38 @@
+{
+ "actions": [],
+ "creation": "2026-04-16 23:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item",
+  "component_type",
+  "qty",
+  "uom",
+  "scrap_factor_percent",
+  "unit_cost",
+  "amount",
+  "is_optional"
+ ],
+ "fields": [
+  {"fieldname": "item", "fieldtype": "Link", "in_list_view": 1, "label": "Item", "options": "Item", "reqd": 1},
+  {"fieldname": "component_type", "fieldtype": "Select", "in_list_view": 1, "label": "Component Type", "options": "Raw Material\nConsumable\nSub Assembly\nKit", "reqd": 1},
+  {"default": "1", "fieldname": "qty", "fieldtype": "Float", "in_list_view": 1, "label": "Qty", "reqd": 1},
+  {"fieldname": "uom", "fieldtype": "Link", "label": "UOM", "options": "UOM"},
+  {"default": "0", "fieldname": "scrap_factor_percent", "fieldtype": "Percent", "label": "Scrap Factor %"},
+  {"default": "0", "fieldname": "unit_cost", "fieldtype": "Currency", "label": "Unit Cost"},
+  {"default": "0", "fieldname": "amount", "fieldtype": "Currency", "in_list_view": 1, "label": "Amount", "read_only": 1},
+  {"default": "0", "fieldname": "is_optional", "fieldtype": "Check", "label": "Optional"}
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-04-16 23:00:00",
+ "modified_by": "Administrator",
+ "module": "Omnexa Manufacturing",
+ "name": "Manufacturing BOM Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}
+

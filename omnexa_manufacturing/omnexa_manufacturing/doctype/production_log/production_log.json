@@ -1,0 +1,53 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:PLOG-{YYYY}-{#####}",
+ "creation": "2026-04-17 02:10:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "branch",
+  "work_order",
+  "posting_date",
+  "operation",
+  "run_time_mins",
+  "downtime_mins",
+  "output_qty",
+  "scrap_qty",
+  "operation_cost",
+  "notes"
+ ],
+ "fields": [
+  {"fieldname": "company", "fieldtype": "Link", "in_list_view": 1, "label": "Company", "options": "Company", "reqd": 1},
+  {"fieldname": "branch", "fieldtype": "Link", "in_list_view": 1, "label": "Branch", "options": "Branch", "reqd": 1},
+  {"fieldname": "work_order", "fieldtype": "Link", "in_list_view": 1, "label": "Work Order", "options": "Work Order", "reqd": 1},
+  {"fieldname": "posting_date", "fieldtype": "Date", "in_list_view": 1, "label": "Posting Date", "reqd": 1},
+  {"fieldname": "operation", "fieldtype": "Data", "label": "Operation"},
+  {"default": "0", "fieldname": "run_time_mins", "fieldtype": "Float", "label": "Run Time (mins)", "reqd": 1},
+  {"default": "0", "fieldname": "downtime_mins", "fieldtype": "Float", "label": "Downtime (mins)"},
+  {"default": "0", "fieldname": "output_qty", "fieldtype": "Float", "label": "Output Qty"},
+  {"default": "0", "fieldname": "scrap_qty", "fieldtype": "Float", "label": "Scrap Qty"},
+  {"default": "0", "fieldname": "operation_cost", "fieldtype": "Currency", "label": "Operation Cost"},
+  {"fieldname": "notes", "fieldtype": "Small Text", "label": "Notes"}
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-04-17 02:10:00",
+ "modified_by": "Administrator",
+ "module": "Omnexa Manufacturing",
+ "name": "Production Log",
+ "owner": "Administrator",
+ "permissions": [
+  {"submit": 1, "cancel": 1, "create": 1, "delete": 1, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "System Manager", "share": 1, "write": 1},
+  {"submit": 1, "cancel": 0, "create": 1, "delete": 0, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "Production Manager", "share": 0, "write": 1},
+  {"submit": 1, "cancel": 0, "create": 1, "delete": 0, "email": 0, "export": 0, "print": 1, "read": 1, "report": 1, "role": "Factory Supervisor", "share": 0, "write": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
+

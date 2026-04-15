@@ -1,0 +1,48 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:WC-{#####}",
+ "creation": "2026-04-16 23:15:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "work_center_code",
+  "work_center_name",
+  "company",
+  "branch",
+  "production_line",
+  "capacity_per_hour",
+  "efficiency_percent",
+  "cost_per_hour",
+  "is_active"
+ ],
+ "fields": [
+  {"fieldname": "work_center_code", "fieldtype": "Data", "in_list_view": 1, "label": "Work Center Code", "reqd": 1},
+  {"fieldname": "work_center_name", "fieldtype": "Data", "in_list_view": 1, "label": "Work Center Name", "reqd": 1},
+  {"fieldname": "company", "fieldtype": "Link", "in_list_view": 1, "label": "Company", "options": "Company", "reqd": 1},
+  {"fieldname": "branch", "fieldtype": "Link", "in_list_view": 1, "label": "Branch", "options": "Branch", "reqd": 1},
+  {"fieldname": "production_line", "fieldtype": "Data", "label": "Production Line"},
+  {"default": "1", "fieldname": "capacity_per_hour", "fieldtype": "Float", "label": "Capacity / Hour", "reqd": 1},
+  {"default": "100", "fieldname": "efficiency_percent", "fieldtype": "Percent", "label": "Efficiency %"},
+  {"default": "0", "fieldname": "cost_per_hour", "fieldtype": "Currency", "label": "Cost / Hour"},
+  {"default": "1", "fieldname": "is_active", "fieldtype": "Check", "label": "Is Active"}
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-04-16 23:15:00",
+ "modified_by": "Administrator",
+ "module": "Omnexa Manufacturing",
+ "name": "Work Center",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "delete": 1, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "System Manager", "share": 1, "write": 1},
+  {"create": 1, "delete": 0, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "Production Manager", "share": 0, "write": 1},
+  {"create": 1, "delete": 0, "email": 0, "export": 0, "print": 1, "read": 1, "report": 1, "role": "Factory Supervisor", "share": 0, "write": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
+

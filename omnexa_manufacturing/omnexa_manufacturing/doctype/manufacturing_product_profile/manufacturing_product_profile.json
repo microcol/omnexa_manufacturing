@@ -1,0 +1,126 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:MPRO-{#####}",
+ "creation": "2026-04-16 22:05:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "item",
+  "company",
+  "product_type",
+  "manufacturing_mode",
+  "supports_multi_level_composition",
+  "default_output_qty",
+  "components_section",
+  "components"
+ ],
+ "fields": [
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "product_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Product Type",
+   "options": "Traditional Product\nService\nRaw Material\nConsumable\nKit",
+   "read_only": 1
+  },
+  {
+   "default": "Internal Manufacturing",
+   "fieldname": "manufacturing_mode",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Manufacturing Mode",
+   "options": "Internal Manufacturing\nContract Manufacturing\nToll Manufacturing\nSubcontracting\nHybrid"
+  },
+  {
+   "default": "0",
+   "fieldname": "supports_multi_level_composition",
+   "fieldtype": "Check",
+   "label": "Supports Multi Level Composition"
+  },
+  {
+   "default": "1",
+   "fieldname": "default_output_qty",
+   "fieldtype": "Float",
+   "label": "Default Output Qty"
+  },
+  {
+   "fieldname": "components_section",
+   "fieldtype": "Section Break",
+   "label": "Components"
+  },
+  {
+   "fieldname": "components",
+   "fieldtype": "Table",
+   "label": "Components",
+   "options": "Manufacturing Product Component"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-04-16 22:05:00",
+ "modified_by": "Administrator",
+ "module": "Omnexa Manufacturing",
+ "name": "Manufacturing Product Profile",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 0,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 0,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
+

@@ -8,18 +8,17 @@ app_license = "mit"
 # Apps
 # ------------------
 
-required_apps = ["omnexa_core"]
+required_apps = ["omnexa_core", "omnexa_accounting"]
 
 # Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "omnexa_manufacturing",
-# 		"logo": "/assets/omnexa_manufacturing/logo.png",
-# 		"title": "Omnexa Manufacturing",
-# 		"route": "/omnexa_manufacturing",
-# 		"has_permission": "omnexa_manufacturing.api.permission.has_app_permission"
-# 	}
-# ]
+add_to_apps_screen = [
+	{
+		"name": "omnexa_manufacturing",
+		"logo": "/assets/omnexa_manufacturing/manufacturing.svg",
+		"title": "Manufacturing",
+		"route": "/app/manufacturing",
+	}
+]
 
 # Includes in <head>
 # ------------------
@@ -117,13 +116,19 @@ required_apps = ["omnexa_core"]
 # -----------
 # Permissions evaluated in scripted ways
 
-# permission_query_conditions = {
-# 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
-# }
-#
-# has_permission = {
-# 	"Event": "frappe.desk.doctype.event.event.has_permission",
-# }
+permission_query_conditions = {
+	"Manufacturing BOM": "omnexa_manufacturing.permissions.manufacturing_bom_query_conditions",
+	"Manufacturing Routing": "omnexa_manufacturing.permissions.manufacturing_routing_query_conditions",
+	"Work Center": "omnexa_manufacturing.permissions.work_center_query_conditions",
+	"Work Order": "omnexa_manufacturing.permissions.work_order_query_conditions",
+	"Manufacturing Product Profile": "omnexa_manufacturing.permissions.manufacturing_product_profile_query_conditions",
+	"Work Order Cost Entry": "omnexa_manufacturing.permissions.work_order_cost_entry_query_conditions",
+	"Work Order Material Entry": "omnexa_manufacturing.permissions.work_order_material_entry_query_conditions",
+	"Work Order Scrap Entry": "omnexa_manufacturing.permissions.work_order_scrap_entry_query_conditions",
+	"Production Log": "omnexa_manufacturing.permissions.production_log_query_conditions",
+	"Manufacturing Quality Check": "omnexa_manufacturing.permissions.manufacturing_quality_check_query_conditions",
+	"Manufacturing Rework Order": "omnexa_manufacturing.permissions.manufacturing_rework_order_query_conditions",
+}
 
 # DocType Class
 # ---------------
@@ -137,13 +142,52 @@ required_apps = ["omnexa_core"]
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"Manufacturing BOM": {
+		"before_validate": "omnexa_manufacturing.permissions.populate_company_branch_from_user_context",
+		"validate": "omnexa_manufacturing.permissions.enforce_branch_access_for_doc",
+	},
+	"Manufacturing Routing": {
+		"before_validate": "omnexa_manufacturing.permissions.populate_company_branch_from_user_context",
+		"validate": "omnexa_manufacturing.permissions.enforce_branch_access_for_doc",
+	},
+	"Work Center": {
+		"before_validate": "omnexa_manufacturing.permissions.populate_company_branch_from_user_context",
+		"validate": "omnexa_manufacturing.permissions.enforce_branch_access_for_doc",
+	},
+	"Work Order": {
+		"before_validate": "omnexa_manufacturing.permissions.populate_company_branch_from_user_context",
+		"validate": "omnexa_manufacturing.permissions.enforce_branch_access_for_doc",
+	},
+	"Work Order Cost Entry": {
+		"before_validate": "omnexa_manufacturing.permissions.populate_company_branch_from_user_context",
+		"validate": "omnexa_manufacturing.permissions.enforce_branch_access_for_doc",
+	},
+	"Work Order Material Entry": {
+		"before_validate": "omnexa_manufacturing.permissions.populate_company_branch_from_user_context",
+		"validate": "omnexa_manufacturing.permissions.enforce_branch_access_for_doc",
+	},
+	"Work Order Scrap Entry": {
+		"before_validate": "omnexa_manufacturing.permissions.populate_company_branch_from_user_context",
+		"validate": "omnexa_manufacturing.permissions.enforce_branch_access_for_doc",
+	},
+	"Production Log": {
+		"before_validate": "omnexa_manufacturing.permissions.populate_company_branch_from_user_context",
+		"validate": "omnexa_manufacturing.permissions.enforce_branch_access_for_doc",
+	},
+	"Manufacturing Quality Check": {
+		"before_validate": "omnexa_manufacturing.permissions.populate_company_branch_from_user_context",
+		"validate": "omnexa_manufacturing.permissions.enforce_branch_access_for_doc",
+	},
+	"Manufacturing Rework Order": {
+		"before_validate": "omnexa_manufacturing.permissions.populate_company_branch_from_user_context",
+		"validate": "omnexa_manufacturing.permissions.enforce_branch_access_for_doc",
+	},
+	"Manufacturing Product Profile": {
+		"before_validate": "omnexa_manufacturing.permissions.populate_company_branch_from_user_context",
+		"validate": "omnexa_manufacturing.permissions.enforce_branch_access_for_doc",
+	},
+}
 
 # Scheduled Tasks
 # ---------------
@@ -165,6 +209,11 @@ required_apps = ["omnexa_core"]
 # 		"omnexa_manufacturing.tasks.monthly"
 # 	],
 # }
+scheduler_events = {
+	"hourly": [
+		"omnexa_manufacturing.tasks.process_work_order_delay_alerts",
+	]
+}
 
 # Testing
 # -------

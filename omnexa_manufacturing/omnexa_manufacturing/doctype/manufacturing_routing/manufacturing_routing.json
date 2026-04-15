@@ -1,0 +1,50 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:ROUT-{YYYY}-{#####}",
+ "creation": "2026-04-16 23:20:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "routing_code",
+  "company",
+  "branch",
+  "is_active",
+  "operations_section",
+  "operations",
+  "cost_section",
+  "total_labor_cost",
+  "total_machine_cost",
+  "total_routing_cost"
+ ],
+ "fields": [
+  {"fieldname": "routing_code", "fieldtype": "Data", "in_list_view": 1, "label": "Routing Code", "reqd": 1},
+  {"fieldname": "company", "fieldtype": "Link", "in_list_view": 1, "label": "Company", "options": "Company", "reqd": 1},
+  {"fieldname": "branch", "fieldtype": "Link", "in_list_view": 1, "label": "Branch", "options": "Branch", "reqd": 1},
+  {"default": "1", "fieldname": "is_active", "fieldtype": "Check", "label": "Is Active"},
+  {"fieldname": "operations_section", "fieldtype": "Section Break", "label": "Operations"},
+  {"fieldname": "operations", "fieldtype": "Table", "label": "Operations", "options": "Manufacturing Routing Operation", "reqd": 1},
+  {"fieldname": "cost_section", "fieldtype": "Section Break", "label": "Calculated Cost"},
+  {"default": "0", "fieldname": "total_labor_cost", "fieldtype": "Currency", "label": "Total Labor Cost", "read_only": 1},
+  {"default": "0", "fieldname": "total_machine_cost", "fieldtype": "Currency", "label": "Total Machine Cost", "read_only": 1},
+  {"default": "0", "fieldname": "total_routing_cost", "fieldtype": "Currency", "label": "Total Routing Cost", "read_only": 1}
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-04-16 23:20:00",
+ "modified_by": "Administrator",
+ "module": "Omnexa Manufacturing",
+ "name": "Manufacturing Routing",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "delete": 1, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "System Manager", "share": 1, "write": 1},
+  {"create": 1, "delete": 0, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "Production Manager", "share": 0, "write": 1},
+  {"create": 0, "delete": 0, "email": 0, "export": 1, "print": 1, "read": 1, "report": 1, "role": "Cost Accountant", "share": 0, "write": 0}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
+
